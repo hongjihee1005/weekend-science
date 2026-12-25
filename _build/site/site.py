@@ -13,7 +13,7 @@ def pane(k, n, m):
 H = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주말 과학 교실</title><meta name="description" content="3D로 먼저 살펴보고 직접 만드는 유아·초등 주말 과학 수업">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><style>{(Path(__file__).parent / 'site.css').read_text('utf8')}</style></head><body>
-<header><h1>주말 과학 교실</h1><p>3D로 먼저 살펴보고, 손으로 직접 만들어요.</p><div class="tg" role="group" aria-label="반 고르기"><button type="button" aria-pressed="false" data-k="0">유아</button><button type="button" aria-pressed="true" data-k="1">초등</button></div></header>
+<header><h1>주말 과학 교실</h1><p>3D로 먼저 살펴보고, 손으로 직접 만들어요. <a class="sp" href="supply.html">월별 준비물 표</a></p><div class="tg" role="group" aria-label="반 고르기"><button type="button" aria-pressed="false" data-k="0">유아</button><button type="button" aria-pressed="true" data-k="1">초등</button></div></header>
 <main>{pane(0, '유아', 25)}{pane(1, '초등', 40)}</main><footer>만든 사람: 초등교사 홍지희</footer>
 <script>const B=[...document.querySelectorAll('[data-k]')],set=k=>{{B.forEach((b,i)=>b.setAttribute('aria-pressed',i==k));[0,1].forEach(i=>document.getElementById('p'+i).hidden=i!=k);try{{localStorage.setItem('ws-k',k)}}catch(e){{}}}};B.forEach((b,i)=>b.onclick=()=>set(i));let k=1;try{{k=localStorage.getItem('ws-k')??1}}catch(e){{}}set(+k)</script></body></html>'''
 (R / 'index.html').write_text(H, 'utf8'); print('첫 화면', len(DONE), '활동')
