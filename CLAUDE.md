@@ -1,0 +1,11 @@
+# 주말 과학 교실 (weekend-science)
+초등교사 홍지희의 주말 어린이 과학 프로그램 사이트. 유아 25분, 초등 40분. **3D로 개념 안내·체험 → 만들기(메이커)** 순서의 수업을 돕는다.
+- 게시: main의 최상위 폴더를 GitHub Pages로. 첫 화면 `index.html`, 활동 `project/이름/index.html`, 수업 계획·활동지 `project/이름/class.html`.
+- **빌드 결과물(index.html, class.html)은 직접 고치지 않는다.** 원본은 `_build/`.
+  - 활동: `NODE_PATH=<three가 있는 node_modules> python3 -B _build/이름/build.py <esbuild>` (`three` 0.188)
+  - 수업 계획·활동지: `python3 -B _build/lesson/lesson.py 이름` (자료 `_build/이름/class.json`)
+  - 첫 화면: `python3 -B _build/site/site.py` (월별 주제표와 완성한 활동 목록)
+- 공통 틀 `_build/board3d/`(eng.js·board.css·page.html·mk.py), 모형 도우미 `_build/seodang3d/things.js`·`_build/escape3d/*_parts.js`는 hong_teacher 저장소에서 가져온 복사본.
+- 활동 화면: `ui.js`(글·단추·생각 문제), `craft.js`(만들기 순서 네 단계). 모형은 점 수를 적게(전체 100만 개 아래) — 많으면 태블릿이 멈춘다.
+- 유아용은 글을 줄이고 그림·목소리·큰 단추로. 줄바꿈은 자연스럽게, 단추는 적게, 활동마다 디자인과 글꼴을 다르게.
+- 맨 아래에는 "만든 사람: 초등교사 홍지희"만 쓴다. 비밀번호 글자는 저장소 어디에도 적지 않는다.
