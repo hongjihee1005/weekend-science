@@ -50,7 +50,8 @@ export async function boot(o) {
   document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !S.act || S.busy) return; const b = +e.key >= 1 && panel.querySelectorAll('[data-a=p]')[+e.key - 1]; if (b && !b.disabled) b.click(); else if (o.key) o.key(e) });
   $('#shHome').onclick = () => { FX.pop(); SND3.hush(); o.home() }; const vo = $('#shVo'); vo.setAttribute('aria-pressed', VON); vo.onclick = () => { VON = !VON; if (!VON) SND3.hush(); vo.setAttribute('aria-pressed', VON); try { localStorage.setItem('hj-shop-voice', VON ? '1' : '0') } catch (e) {} };
   document.addEventListener('pointerdown', () => { ac(); setTimeout(() => S.mode === 'home' && say('hello'), 300) }, { once: true });
-  requestAnimationFrame(t => { last = S.now = t / 1000; o.home(); snap(); frame(t) });
+  /* 첫 화면을 그린 다음에 끝난다: 주소의 #go1, #make1이 첫 화면에 덮이지 않게 */
+  await new Promise(r => requestAnimationFrame(t => { last = S.now = t / 1000; o.home(); snap(); frame(t); r() }));
   function frame(ms) { requestAnimationFrame(frame); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; S.now = t; const A = tw; tw = []; const keep = A.filter(q => { if (t < q.s) return true; const k = Math.min(1, (t - q.s) / q.d); q.fn(ease(k)); if (k >= 1) { q.cb && q.cb(); return false } return true }); tw = keep.concat(tw); if (!RM && o.step) o.step(t, dt);
     const e = RM ? 1 : 1 - Math.exp(-dt * 4), C = S.cam; cpos.lerp(tp, e); clook.lerp(tl, e); hf.w += (HF.w - hf.w) * e; hf.h += (HF.h - hf.h) * e; const d = cpos.distanceTo(clook), hh = Math.max(hf.h / 2, hf.w / 2 / FR(C)); C.fov = Math.min(95, 2 * Math.atan(hh / d) * 180 / PI); C.position.copy(cpos); C.lookAt(clook); C.updateProjectionMatrix(); R3.render(sc, C); fr.push(dt); if (fr.length > 90) { const m = fr.reduce((x, y) => x + y, 0) / fr.length; fr.length = 0; if (m > .042 && q3 < 2) { q3++; if (q3 === 2) sun.castShadow = false; size() } } }
 }

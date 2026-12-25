@@ -1,7 +1,7 @@
 # 주말 과학 교실 (weekend-science)
 초등교사 홍지희의 주말 어린이 과학 프로그램 사이트. 유아 25분, 초등 40분. **3D로 개념 안내·체험 → 만들기(메이커)** 순서의 수업을 돕는다.
 - **공개하지 않는다(2026-12-25 선생님: '개인 자료방으로, 공개x').** 저장소는 비공개, GitHub Pages를 켜지 않는다. 선생님은 비공개 아티팩트 '주말 과학 교실 수업 자료'(https://claude.ai/artifact/VWTqb54vRgcV2hzYc395yd)로 쓰고, hong_teacher 업무 › 개인 자료방에 카드가 있다. 고친 뒤에는 `python3 -B _build/site/private.py 출력폴더`로 만든 파일을 같은 아티팩트에 다시 올린다.
-- 만든 화면(`index.html`, `img`, `project`)은 공개를 막으려고 2026-12-25에 main에서 뺐다. 저장소가 비공개가 된 것을 확인한 뒤, 빼낸 커밋('공개 사이트 화면을 내림')을 `git revert`하면 돌아온다. 공개 상태에서는 되돌리지 않는다.
+- 만든 화면(`index.html`, `img`, `project`)은 공개를 막으려고 2026-12-25에 main에서 뺐다. 저장소가 비공개가 된 것을 확인한 뒤, 빼낸 커밋('공개 사이트 화면을 내림')을 `git revert`하면 돌아온다. 돌아온 화면은 옛것이므로(그 뒤 '#go1로 회차 바로 열기'를 고침) 활동 44개와 `class.html`을 모두 다시 빌드한다. 공개 상태에서는 되돌리지 않는다.
 - 짜임: 첫 화면 `index.html`, 활동 `project/이름/index.html`, 수업 계획·활동지 `project/이름/class.html`.
 - **빌드 결과물(index.html, class.html)은 직접 고치지 않는다.** 원본은 `_build/`.
   - 활동: `NODE_PATH=<three가 있는 node_modules> python3 -B _build/이름/build.py <esbuild>` (`three` 0.188)
