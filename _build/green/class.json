@@ -4,7 +4,7 @@
  "act": "도안",
  "min": 25,
  "font": "family=Cute+Font&family=Gowun+Dodum",
- "css": ":root{--disp:'Cute Font',sans-serif;--body:'Gowun Dodum','Malgun Gothic',sans-serif;--ink:#1D3B3A;--soft:#4E6A68;--line:#CFE0DA;--em:#1F6E8C;--acc:#2C7F5B;--bg:#E6F2EA;--t3:#E4F3F6}.pg h2,.tt>a{font-weight:400}.ac .go{color:#fff}.sh h3{font-size:18px}.pl{font-size:17px}.pl header p,.pl h3{font-size:18px}.fl thead th{font-size:16px}.st b{font-size:15.5px}",
+ "css": ":root{--disp:'Cute Font',sans-serif;--body:'Gowun Dodum','Malgun Gothic',sans-serif;--ink:#1D3B3A;--soft:#4E6A68;--line:#CFE0DA;--em:#1F6E8C;--acc:#2C7F5B;--bg:#E6F2EA;--t3:#E4F3F6}.pg h2,.tt>a{font-weight:400}.pg h2{font-size:36px;line-height:1}.ac .go{color:#fff}.sh h3{font-size:18px}.pl{font-size:17px}.pl header p,.pl h3{font-size:18px}.fl thead th{font-size:16px}.st b{font-size:15.5px}",
  "s": [
   {
    "t": "깨끗한 바닷가",

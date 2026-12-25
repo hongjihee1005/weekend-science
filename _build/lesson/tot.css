@@ -15,3 +15,4 @@
 /*==all==*/
 @media(max-width:860px){.kd,.th-NAME .sh-panel.sh-panel .hm{grid-template-columns:minmax(0,1fr)}.th-NAME .sh-panel .kd-t p{font-size:27px}.kd-c{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.kd-p{width:auto}.kd-c .sh-btn.go:last-child:nth-child(odd),.tt-s{grid-column:1/-1}.kd-c:has(>.kd-p:nth-child(3)):not(:has(>.kd-p:nth-child(4))){grid-template-columns:repeat(3,1fr);gap:9px}.kd-c:has(>.kd-p:nth-child(3)):not(:has(>.kd-p:nth-child(4))) .kd-p{border-radius:20px;padding:8px 4px 12px}.kd-c:has(>.kd-p:nth-child(3)) .go{grid-column:1/-1}.kd-p img{width:88px;height:88px}.kd-p b{font-size:19px}}
 .th-NAME .sh-panel .kd-t .sh-btn:not(.sp),.th-NAME .sh-panel .kd-c>.sh-btn:not(.sp),.th-NAME .sh-panel .sh-btn:not(.sp):not(.kd-p *){font-size:var(--bs,22px)}
+.bd.th-NAME .sh-panel .sh-btn.go.go{font-size:calc(var(--bs,22px)*1.2)}
