@@ -7,6 +7,7 @@
     - 회차마다 두 갈래: `g` = 키트 없이 하는 **수업용**(기본 화면), 나머지 = **만들기 연계용**(`class.html#1m`). `kit`는 키트를 쓸 때, `easy`는 더 쉽게 하는 방법. 만들기는 어렵지 않게, 키트는 1인당 1만 원 이내로.
   - 첫 화면: `python3 -B _build/site/site.py` (월별 주제표와 완성한 활동 목록)
 - 공통 틀 `_build/board3d/`(eng.js·board.css·page.html·mk.py), 모형 도우미 `_build/seodang3d/things.js`·`_build/escape3d/*_parts.js`는 hong_teacher 저장소에서 가져온 복사본.
+- **새 초등 활동은 `_build/lesson/el.js`의 `course({...})`를 쓴다**(첫 화면·회차·만들기·마침 공통). 폴더에 `acts.js`(회차 함수 `f(fin)` → `{g, start, step, demo}`, `demo()`는 검사 때 다음에 누를 단추를 알려 줌), `craft.js`(`MK`), `main.js`, `theme.css`(색·글꼴·창 자리), `page.json`, `lines.json`, `class.json`. 본보기: `matter`, `color`.
 - 유아 활동 공통 화면은 `_build/lesson/kit.js`(화면 글 = `lines.json`의 말, 모두 소리로 읽어 줌). 초등 활동 화면: `ui.js`(글·단추·생각 문제), `craft.js`(만들기 순서 네 단계). 모형은 점 수를 적게(전체 100만 개 아래) — 많으면 태블릿이 멈춘다.
 - 유아용은 글을 줄이고 그림·목소리·큰 단추로. 줄바꿈은 자연스럽게, 단추는 적게, 활동마다 디자인과 글꼴을 다르게.
 - 맨 아래에는 "만든 사람: 초등교사 홍지희"만 쓴다. 비밀번호 글자는 저장소 어디에도 적지 않는다.
