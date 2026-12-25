@@ -1,0 +1,5 @@
+import { S } from '../board3d/eng.js';
+import { tots, L } from '../lesson/tot.js';
+import { bun } from '../lesson/tk.js';
+import { bones, beat, breathA, sense, homeS, MK, boneP, hairP, heart, fistP, wmP, sitP, runP, lungP, noseP, earP, eyeP, tonP, handP, flwP, bellP, lolP, dollP, kidP, skel } from './acts.js';
+tots({ id: 'body', name: '우리 몸 탐험소', lead: L`내 몸속에는 무엇이 있을까요?`, T: [['bone', '튼튼한 뼈'], ['heart', '두근두근 심장'], ['lung', '숨 쉬는 허파'], ['hand', '알아채는 감각']], acts: [bones, beat, breathA, sense], MK, homeS, P: { bone: boneP, hair: hairP, heart: () => heart(), fist: fistP, wm: wmP, sit: sitP, run: runP, lung: lungP, nose: noseP, ear: earP, eye: eyeP, ton: tonP, hand: handP, flw: flwP, bell: bellP, lol: lolP, doll: dollP, kid: kidP, skel: () => skel(), bun }, cam: [0, 2.9, 0, 17, 2, 14.6, 7.8, 1], top: 0xf2c4bc, scene(i) { S.scene.background.set([0xfdeae6, 0xe9e6fa, 0xfdeae6, 0xe4f3f6, 0xeef5e2, 0xfbf2ef][i + 1]) }, boot: { fonts: [["'Nanum Pen Script'", '우리 몸 탐험소']], ground: 0xeccfc8 } });
