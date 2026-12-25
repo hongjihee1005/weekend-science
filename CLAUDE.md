@@ -6,7 +6,6 @@
   - 수업 계획·활동지: `python3 -B _build/lesson/lesson.py 이름` (자료 `_build/이름/class.json`)
     - 회차마다 두 갈래: `g` = 키트 없이 하는 **수업용**(기본 화면), 나머지 = **만들기 연계용**(`class.html#1m`). `kit`는 키트를 쓸 때, `easy`는 더 쉽게 하는 방법. 만들기는 어렵지 않게, 키트는 1인당 1만 원 이내로.
   - 첫 화면: `python3 -B _build/site/site.py` (월별 주제표와 완성한 활동 목록)
-  - 월별 준비물 표: `python3 -B _build/supply/supply.py` → `supply.html`(회차마다 드는 수 `use.txt`, 이름·단위·묶음 `names.txt`). `class.json`의 준비물(`mat`)을 고치면 `use.txt`도 고치고 `check.py`로 맞춰 본다.
 - 공통 틀 `_build/board3d/`(eng.js·board.css·page.html·mk.py), 모형 도우미 `_build/seodang3d/things.js`·`_build/escape3d/*_parts.js`는 hong_teacher 저장소에서 가져온 복사본.
 - **새 초등 활동은 `_build/lesson/el.js`의 `course({...})`를 쓴다**(첫 화면·회차·만들기·마침 공통). 폴더에 `acts.js`(회차 함수 `f(fin)` → `{g, start, step, demo}`, `demo()`는 검사 때 다음에 누를 단추를 알려 줌), `craft.js`(`MK`), `main.js`, `theme.css`(색·글꼴·창 자리), `page.json`, `lines.json`, `class.json`. 본보기: `matter`, `color`, `energy`.
   - 예상하고 확인하는 활동은 `el.js`의 `quest(K, 문제, 동작)`: 보기형 `{t,p,o,a,rt,rp}`과 막대 맞추기형 `{t,p,b,s:[[왼쪽 글,오른쪽 글,처음값,정답값,칸]],rt,rp}`. 우주 모형(지구, 달, 별자리)은 `_build/lesson/globe.js`, 행성은 `_build/planet/acts.js`의 `planet(이름, 크기)`.
