@@ -5,3 +5,5 @@ body.g-wave h1,.g-wave h1{font-size:30px}.g-wave h1,.th-wave.sh-stage .sh-panel 
 @media(min-width:861px) and (max-width:1100px){.th-wave .sh-panel.sh-panel{padding:30px 24px 26px}.th-wave.sh-stage .sh-panel .hm h2{font-size:66px}.bd.th-wave .sh-panel .wk h3{font-size:37px}}
 .th-wave .fl-h i{font-size:22px;line-height:1}
 @media(max-width:860px){.th-wave.sh-stage .sh-panel .hm h2{font-size:66px;line-height:1.05;margin-bottom:0}}
+.th-wave .fl-h i{font-family:var(--body);font-size:14px}
+@media(min-width:861px){.th-wave.sh-stage .sh-panel .hm h2{margin-bottom:4px}}
