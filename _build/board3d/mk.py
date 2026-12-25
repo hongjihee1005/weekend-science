@@ -3,8 +3,13 @@ from pathlib import Path
 import base64, hashlib, json, os, re, subprocess, sys
 B = Path(__file__).resolve().parent.parent; E = B / 'escape3d'; rd = lambda f: Path(f).read_text(encoding='utf-8'); J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 key = lambda w, t: w + ':' + re.sub(r'[^가-힣A-Za-z0-9]', '', t); b64 = lambda f: base64.b64encode(f.read_bytes()).decode()
+def totcss(H, name):
+    a = re.split(r'/\*==(\w+)==\*/', rd(B / 'lesson/tot.css')); D = dict(zip(a[1::2], a[2::2])); return (a[0] + D[json.loads(rd(H / 'page.json')).get('LAY', 'bottom')] + D['all']).replace('NAME', name) + rd(H / 'tot.css')
 def run(H, name, data, ME, BT='.31', CH=None, extra=None):
-    H = Path(H); L = json.loads(rd(H / 'lines.json')); WANT = {key(w, t): t for v in L.values() for w, t in v}
+    H = Path(H); TOT = (H / 'tot.css').exists()  # 유아 틀(lesson/tot.js): 말은 js 안의 L`...`에서 모음
+    if TOT: ts = [t for f in ('main.js', 'acts.js') for t in re.findall(r'\bL`([^`]+)`', rd(H / f))]; L = {t: [['tori', t]] for t in ts}; L['again'] = [['tori', '다시 한번 골라 볼까요?']]; L['hello'] = [['tori', json.loads(rd(H / 'page.json'))['HELLO']]]
+    else: L = json.loads(rd(H / 'lines.json'))
+    WANT = {key(w, t): t for v in L.values() for w, t in v}
     HAVE = {json.loads(rd(f.with_suffix('.json')))[0]: f for f in sorted((E / 'voice').glob('*.mp3'))}
     if sys.argv[1:2] == ['lines']: D = {k: t for k, t in WANT.items() if k not in HAVE}; Path(sys.argv[2]).write_text(json.dumps(D, ensure_ascii=False, indent=0), encoding='utf-8'); sys.exit(print('새로 녹음할 말', len(D)))
     print('말소리', len(WANT), '빠짐', [t for k, t in WANT.items() if k not in HAVE])
@@ -13,6 +18,6 @@ def run(H, name, data, ME, BT='.31', CH=None, extra=None):
     s = s[:i] + f'var CH = {CH}, ME = {ME}, ' + s[j:]; assert s.count('var BT = .29;') == 1; s = s.replace('var BT = .29;', f'var BT = {BT};')
     es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
     if v.returncode: sys.exit(v.stderr)
-    rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.big),.tr-w,.sh-how li,", 1), CSS=''.join(rd(B / f) for f in ('shop3d/shop.css', 'mine3d/mine.css', 'seodang3d/seodang.css', 'bread3d/bread.css', 'shop3d/look.css', 'board3d/board.css')) + (rd(B / 'lesson/el.css').replace('NAME', name) + rd(H / 'theme.css') if (H / 'theme.css').exists() else rd(H / 'game.css')), SOUND=s, LINES=J(L), VOICE=J({**{k: b64(HAVE[k]) for k in WANT if k in HAVE}, **(extra or {})}), DATA=J(data), VIEW=v.stdout.replace('</script', '<\\/script'))
+    rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.big),.tr-w,.sh-how li,", 1), CSS=''.join(rd(B / f) for f in ('shop3d/shop.css', 'mine3d/mine.css', 'seodang3d/seodang.css', 'bread3d/bread.css', 'shop3d/look.css', 'board3d/board.css')) + (totcss(H, name) if TOT else rd(B / 'lesson/el.css').replace('NAME', name) + rd(H / 'theme.css') if (H / 'theme.css').exists() else rd(H / 'game.css')), SOUND=s, LINES=J(L), VOICE=J({**{k: b64(HAVE[k]) for k in WANT if k in HAVE}, **(extra or {})}), DATA=J(data), VIEW=v.stdout.replace('</script', '<\\/script'))
     P = json.loads(rd(H / 'page.json')); rep.update({k.upper(): v for k, v in P.items()}, NAME=name)
     pg = rd(B / 'board3d/page.html'); out = B.parent / f'project/{name}/index.html'; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(re.sub(r'\{([A-Z]+)\}', lambda m: rep[m.group(1)], pg), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')

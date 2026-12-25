@@ -5,11 +5,13 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 def sheet(b):
     k = b.get('k'); q = f'<h3>{b["q"]}</h3>' if b.get('q') else ''; h = b.get('h', 30)
-    if k == 'draw': body = f'<div class="dr" style="min-height:{h}mm">' + ''.join(f'<span>{x}</span>' for x in b.get('l', [])) + '</div>'
+    if k == 'draw': body = f'<div class="dr" style="min-height:{h}mm">' + (f'<img class="bgi" src="img/{b["i"]}.png" alt="" style="height:{b.get("ih", h * .6)}mm">' if b.get('i') else '') + ''.join(f'<span>{x}</span>' for x in b.get('l', [])) + '</div>'
     elif k == 'two': body = '<div class="tw">' + ''.join(f'<div><b>{x}</b><div class="dr" style="min-height:{h}mm"></div></div>' for x in b['l']) + '</div>'
     elif k == 'line': body = ''.join(f'<p class="ln">{x}</p>' for x in b.get('l', [''] * b.get('n', 2)))
     elif k == 'pick': body = '<p class="pk">' + ''.join(f'<span>{x}</span>' for x in b['l']) + '</p>'
     elif k == 'tab': body = '<table><tr>' + ''.join(f'<th>{x}</th>' for x in b['c']) + '</tr>' + ''.join('<tr>' + ''.join(f'<td style="height:{h}mm">{x}</td>' for x in r) + '</tr>' for r in b['r']) + '</table>'
+    elif k in ('pics', 'color'): c = b.get('c', len(b['l'])); body = f'<div class="pi" style="grid-template-columns:repeat({c},1fr)">' + ''.join(f'<div style="height:{h}mm"><img src="img/{"l" if k == "color" else "p"}_{x}.png" alt=""></div>' for x in b['l']) + '</div>'
+    elif k == 'link': body = '<div class="lk">' + ''.join(f'<div style="height:{h}mm"><img src="img/{x}.png" alt=""><i></i><i></i><img src="img/{y}.png" alt=""></div>' for x, y in zip(b['a'], b['b'])) + '</div>'
     elif k == 'svg': body = (R / f'_build/{b["f"]}').read_text('utf8')
     return f'<section{" class=gr" if k in ("draw", "two") else ""}>{q}{body}</section>'
 def run(name):
